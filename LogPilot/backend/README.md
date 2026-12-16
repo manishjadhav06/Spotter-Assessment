@@ -102,5 +102,8 @@ hours match the driver's actual logs before dispatch.
 
 Set `DJANGO_SETTINGS_MODULE=config.settings.production` and provide
 `DJANGO_SECRET_KEY`, `DATABASE_URL`, and `DJANGO_ALLOWED_HOSTS`. Configure
-`DJANGO_CORS_ALLOWED_ORIGINS` for the deployed frontend. Redis connection URLs
-are supplied through `CELERY_BROKER_URL` and `CELERY_RESULT_BACKEND`.
+`DJANGO_CORS_ALLOWED_ORIGINS` only when the frontend is served from a different
+origin; it is not needed for the same-origin Vercel Services deployment.
+Redis connection URLs are supplied through `CELERY_BROKER_URL` and
+`CELERY_RESULT_BACKEND`. See the project [deployment guide](../README.md) for
+the Vercel setup and production migration step.

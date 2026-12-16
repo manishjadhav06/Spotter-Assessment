@@ -2,7 +2,8 @@ import { useAuthStore } from "../stores/authStore";
 import type { PaginatedResponse } from "../types/api";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1"
+  import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.PROD ? "/api/v1" : "http://localhost:8000/api/v1")
 ).replace(/\/+$/, "");
 
 export class ApiError extends Error {
@@ -173,7 +174,7 @@ export async function apiBlob(path: string): Promise<Blob> {
 }
 
 export async function apiList<T>(path: string): Promise<T[]> {
-  const baseUrl = new URL(API_BASE_URL);
+  const baseUrl = new URL(API_BASE_URL, window.location.origin);
   const basePath = baseUrl.pathname.replace(/\/+$/, "");
   const results: T[] = [];
   let pagePath = path;
@@ -184,7 +185,7 @@ export async function apiList<T>(path: string): Promise<T[]> {
     results.push(...data.results);
     if (!data.next) return results;
 
-    const nextUrl = new URL(data.next, API_BASE_URL);
+    const nextUrl = new URL(data.next, baseUrl);
     if (
       nextUrl.origin !== baseUrl.origin ||
       !nextUrl.pathname.startsWith(`${basePath}/`)
